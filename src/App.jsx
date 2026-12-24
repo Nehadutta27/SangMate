@@ -1,33 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const css = `
-.s{--e:#047857;--t:#f28500;--i:#0f2f24;--l:#ecfdf5;background:#fff;color:var(--i);font-family:system-ui,sans-serif;min-height:100vh;line-height:1.5}
+.s{--e:#6a5acd;--t:#ffad99;--i:#35324a;--l:#f4f1ff;background:#17121a;color:var(--i);font-family:system-ui,sans-serif;min-height:100vh;line-height:1.5}
 .s *{box-sizing:border-box}
 .s .w{max-width:1100px;margin:auto;padding:16px}
 .s nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}
 .s .logo{font-size:28px;font-weight:800;color:var(--e)}
 .s button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:8px 14px;background:none;color:inherit}
 .s .on{background:var(--l);font-weight:700}
-.s .btn{background:var(--t);color:#231200;font-weight:700}
+.s .btn{background:var(--t);color:#f6eef4;font-weight:700}
 .s .hero{background:var(--e);color:#fff;text-align:center;padding:64px 16px}
 .s h1{font-size:clamp(32px,6vw,58px);line-height:1.1;margin:0 0 12px}
-.s .search{display:flex;flex-wrap:wrap;gap:8px;max-width:640px;margin:24px auto 0;background:#fff;padding:8px;border-radius:24px}
-.s input,.s select{font:inherit;padding:10px;border:1px solid #a7d7c5;border-radius:14px;flex:1 1 160px;min-width:0;background:#fff;color:#0f2f24}
+.s .search{display:flex;flex-wrap:wrap;gap:8px;max-width:640px;margin:24px auto 0;background:#17121a;padding:8px;border-radius:24px}
+.s input,.s select{font:inherit;padding:10px;border:1px solid #cba7d7;border-radius:14px;flex:1 1 160px;min-width:0;background:#17121a;color:#f6eef4}
 .s .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0 32px}
-.s .card{border:1px solid #cdeadd;border-radius:20px;padding:20px;background:#fff}
+.s .card{border:1px solid #35263a;border-radius:20px;padding:20px;background:#17121a}
 .s .av{width:56px;height:56px;border-radius:50%;background:var(--t);display:grid;place-items:center;font-size:24px;font-weight:800}
 .s .form{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .s .form>*{flex:none}
 .s .india{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;text-align:left;margin-top:32px}
-.s .state{fill:#065f46;stroke:#fff;stroke-width:.7;cursor:pointer;transition:fill .2s,opacity .2s}
+.s .state{fill:#624fc4;stroke:#fff;stroke-width:.7;cursor:pointer;transition:fill .2s,opacity .2s}
 .s .state:hover{fill:#ffa23a;opacity:1}
 .s .has-pick .state:not(.selected){opacity:.72}
 .s .state.selected{fill:var(--t);stroke:#fff;stroke-width:1.8;opacity:1;filter:drop-shadow(0 0 8px rgba(242,133,0,.65))}
-.s .statepill{border:1px solid #a7f3d0;border-radius:99px;padding:6px 12px;font-size:14px;background:#fff;color:var(--i);transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
-.s .statepill:hover{border-color:var(--t);background:#fff6ea}
-.s .statepill.active,.s .statepill.active:hover{background:var(--t);border-color:var(--t);color:#231200;font-weight:700;box-shadow:0 6px 16px rgba(242,133,0,.3);transform:translateY(-1px)}
+.s .statepill{border:1px solid #35263a;border-radius:99px;padding:6px 12px;font-size:14px;background:#17121a;color:var(--i);transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.s .statepill:hover{border-color:var(--t);background:#17121a}
+.s .statepill.active,.s .statepill.active:hover{background:var(--t);border-color:var(--t);color:#f6eef4;font-weight:700;box-shadow:0 6px 16px rgba(242,133,0,.3);transform:translateY(-1px)}
 .s .mapname{font-weight:800;color:var(--e);margin:0 0 8px}
-.s .pulse{fill:#ff8a0d;pointer-events:none;animation:pulse 2.4s ease-out infinite}
+.s .pulse{fill:#ffad99;pointer-events:none;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{from{r:5px;opacity:.6}to{r:16px;opacity:0}}
 @media(prefers-reduced-motion:reduce){.s .pulse{animation:none;opacity:0}}
 @media(max-width:760px){.s .india{grid-template-columns:1fr}}
@@ -63,7 +63,7 @@ const css = `
 .s .why .three{grid-template-columns:repeat(3,1fr)}
 @media(max-width:860px){.s .why .three{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.s .why .three{grid-template-columns:1fr}}
-.s .fs{--c:#ffa23a;background:radial-gradient(circle at 80% 10%,rgba(242,133,0,.28),transparent 45%),linear-gradient(135deg,#065f46,#043d2e);color:#fff;padding:40px 0;border-radius:28px;margin:32px 0}
+.s .fs{--c:#ffa23a;background:radial-gradient(circle at 80% 10%,rgba(242,133,0,.28),transparent 45%),linear-gradient(135deg,#624fc4,#5e4ac2);color:#fff;padding:40px 0;border-radius:28px;margin:32px 0}
 .s .fs-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .s .fs .coral{color:var(--c)}
 .s .fs .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -75,7 +75,7 @@ const css = `
 .s .fs h2,.s .fs h3,.s .fs .panel p{margin:0}
 .s .fs .panel .glass{transition:transform .2s,border-color .2s}
 .s .fs .panel .glass:hover{transform:translateY(-4px);border-color:var(--c)}
-.s .fs .cta{background:linear-gradient(90deg,#f28500,#ffb04d);color:#231200;font-weight:800;padding:14px 24px;box-shadow:0 0 28px rgba(242,133,0,.55)}
+.s .fs .cta{background:linear-gradient(90deg,#ffad99,#ffb04d);color:#f6eef4;font-weight:800;padding:14px 24px;box-shadow:0 0 28px rgba(242,133,0,.55)}
 .s .fs .benefits{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media(max-width:820px){.s .fs-cols{grid-template-columns:1fr}}
@@ -91,7 +91,7 @@ const css = `
 @media(min-width:700px){.s nav.w{position:sticky;top:0;z-index:20;max-width:none;padding:12px max(16px,calc((100% - 1068px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(4,120,87,.1)}}
 .s .reveal{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s}
 .s .reveal.seen{opacity:1;translate:0 0}
-.s .hero{background:linear-gradient(120deg,#047857,#065f46,#0b8a66,#047857);background-size:300% 300%;animation:flow 12s ease infinite}
+.s .hero{background:linear-gradient(120deg,#6a5acd,#624fc4,#6956c7,#6a5acd);background-size:300% 300%;animation:flow 12s ease infinite}
 .s .hero .search{box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .s .hero h1{animation:rise .7s ease-out both}
 @keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -106,14 +106,14 @@ const css = `
 .s .btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:rgba(255,255,255,.4);transform:skewX(-20deg);transition:left .5s}
 .s .btn:hover::before{left:130%}
 @media(prefers-reduced-motion:reduce){.s .hero,.s .hero h1{animation:none}}
-.s{--e:#047857;--t:#ff8a0d;--l:#ecfdf5;background:radial-gradient(circle at 0% 25%,rgba(16,185,129,.12),transparent 30%),radial-gradient(circle at 100% 55%,rgba(255,138,13,.12),transparent 30%),radial-gradient(circle at 10% 85%,rgba(16,185,129,.1),transparent 30%),#fbfefc}
+.s{--e:#6a5acd;--t:#ffad99;--l:#f4f1ff;background:radial-gradient(circle at 0% 25%,rgba(16,185,129,.12),transparent 30%),radial-gradient(circle at 100% 55%,rgba(255,138,13,.12),transparent 30%),radial-gradient(circle at 10% 85%,rgba(16,185,129,.1),transparent 30%),#17121a}
 .s .hero{position:relative;isolation:isolate;overflow:hidden}
 .s .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(320px circle at var(--x,50%) var(--y,30%),rgba(255,190,110,.35),transparent 70%)}
 .s .hero h1{text-shadow:0 0 28px rgba(167,243,208,.55)}
 .s h2 span{text-shadow:0 0 22px rgba(255,138,13,.35)}
-.s .btn{background-image:linear-gradient(135deg,#ff8a0d,#ffb457);box-shadow:0 0 16px rgba(255,138,13,.35)}
+.s .btn{background-image:linear-gradient(135deg,#ffad99,#ffb457);box-shadow:0 0 16px rgba(255,138,13,.35)}
 .s .btn:hover{box-shadow:0 0 28px rgba(255,138,13,.7)}
-.s .card:hover,.s .tm article:hover,.s .hiw .step:hover{border-color:#34d399;box-shadow:0 0 0 1px #34d399,0 14px 34px rgba(16,185,129,.35)}
+.s .card:hover,.s .tm article:hover,.s .hiw .step:hover{border-color:#ab34d3;box-shadow:0 0 0 1px #ab34d3,0 14px 34px rgba(16,185,129,.35)}
 .s section,.s .card,.s .hiw .step,.s .tm article,.s .fs .glass{position:relative;isolation:isolate}
 .s section:not(.boom)::after,.s .card::before,.s .hiw .step::before,.s .tm article::before,.s .fs .glass::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(255,160,60,.28),transparent 70%)}
 .s section:not(.boom):hover::after,.s .card:hover::before,.s .hiw .step:hover::before,.s .tm article:hover::before,.s .fs .glass:hover::before{opacity:1}
@@ -121,8 +121,8 @@ const css = `
 .s .price-sec .card:has(.btn:hover){transform:translateY(-10px) scale(1.02)}
 .s .dots button:hover{transform:scale(1.3)}
 .s .fl:hover{text-shadow:0 0 12px rgba(255,138,13,.55)}
-.s .bm{color:#047857;font-style:normal;font-weight:800;white-space:nowrap}
-.s .bm i{color:#b85f00;font-style:normal}
+.s .bm{color:#6a5acd;font-style:normal;font-weight:800;white-space:nowrap}
+.s .bm i{color:#f6eef4;font-style:normal}
 .s .hero .bm,.s .fs .bm,.s .boom .bm{color:#fff}
 .s .hero .bm i,.s .fs .bm i,.s .boom .bm i{color:#ffb457}
 .s{position:relative;isolation:isolate}
@@ -132,14 +132,14 @@ const css = `
 @keyframes float{to{transform:translate(-40px,-50px)}}
 @media(prefers-reduced-motion:reduce){.s::after{animation:none}}
 .s .pop{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:16px;background:rgba(10,18,40,.8)}
-.s .pop .box{position:relative;z-index:1;margin:auto;width:100%;max-width:420px;background:#fff;color:#0f2f24;border-radius:28px;padding:28px 22px;text-align:center;animation:popin .5s cubic-bezier(.2,1.4,.4,1) both}
-.s .pop .x{position:absolute;top:10px;right:10px;z-index:10;width:36px;height:36px;padding:0;display:grid;place-items:center;line-height:1;font-weight:800;background:var(--l);color:#0f2f24}
-.s .pop .x:hover{background:#d1fae5}
+.s .pop .box{position:relative;z-index:1;margin:auto;width:100%;max-width:420px;background:#17121a;color:#f6eef4;border-radius:28px;padding:28px 22px;text-align:center;animation:popin .5s cubic-bezier(.2,1.4,.4,1) both}
+.s .pop .x{position:absolute;top:10px;right:10px;z-index:10;width:36px;height:36px;padding:0;display:grid;place-items:center;line-height:1;font-weight:800;background:var(--l);color:#f6eef4}
+.s .pop .x:hover{background:#17121a}
 .s .pop .small{font-weight:800;font-size:13px;letter-spacing:.08em}
-.s .pop .big{font-size:44px;font-weight:900;color:#ff8a0d;line-height:1.1}
+.s .pop .big{font-size:44px;font-weight:900;color:#ffad99;line-height:1.1}
 .s .pop .mid{font-size:30px;font-weight:900;color:var(--e)}
 .s .pop h2{font-size:20px;margin:14px 0 6px}
-.s .pop .offer{border:2px dashed #ff8a0d;background:#fff6ea;border-radius:16px;padding:10px}
+.s .pop .offer{border:2px dashed #35263a;background:#17121a;border-radius:16px;padding:10px}
 .s .pop .nums{display:flex;justify-content:space-around;margin:14px 0;font-size:13px}
 .s .pop .nums b{font-size:22px;color:var(--e)}
 .s .pop .btn{width:100%;padding:14px}
@@ -148,24 +148,24 @@ const css = `
 @keyframes popin{from{opacity:0;transform:scale(.8) translateY(30px)}}
 @media(prefers-reduced-motion:reduce){.s .pop .bit{display:none}.s .pop .box{animation:none}}
 .s .spinbadge{position:fixed;right:16px;bottom:16px;z-index:30;width:78px;height:78px}
-.s .spinbadge .open{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;padding:0;background:#043d2e;color:#fff;box-shadow:0 0 22px rgba(255,138,13,.65)}
+.s .spinbadge .open{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;padding:0;background:#5e4ac2;color:#fff;box-shadow:0 0 22px rgba(255,138,13,.65)}
 .s .spinbadge .ring{position:absolute;inset:5px;border-radius:50%;border:3px dashed #ffb457;pointer-events:none;animation:turn 8s linear infinite}
 .s .spinbadge .mark{display:flex;flex-direction:column;align-items:center;font-size:24px;line-height:1;pointer-events:none}
 .s .spinbadge .mark small{font-size:11px;font-weight:900}
-.s .spinbadge .cut{position:absolute;top:-6px;right:-6px;z-index:5;width:28px;height:28px;border-radius:50%;padding:0;display:grid;place-items:center;line-height:1;font-weight:800;background:#fff;color:#0f2f24;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.s .spinbadge .cut:hover{background:#fee2e2;color:#b91c1c}
+.s .spinbadge .cut{position:absolute;top:-6px;right:-6px;z-index:5;width:28px;height:28px;border-radius:50%;padding:0;display:grid;place-items:center;line-height:1;font-weight:800;background:#17121a;color:#f6eef4;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.s .spinbadge .cut:hover{background:#17121a;color:#b91c1c}
 @keyframes turn{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.s .spinbadge .ring{animation:none}}
 .s .spin .box{padding:22px 18px}
 .s .spin .gift{font-size:44px;animation:popin .7s ease both}
 .s .spin .wrap{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:18px auto;container-type:inline-size}
-.s .spin .wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #047857;background:conic-gradient(#d1fae5 0 60deg,#ffe3c2 0 120deg,#a7f3d0 0 180deg,#ffd199 0 240deg,#ecfdf5 0 300deg,#fff1de 0);transition:transform 4.5s cubic-bezier(.15,.7,.1,1)}
+.s .spin .wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #6a5acd;background:conic-gradient(#17121a 0 60deg,#17121a 0 120deg,#e0a7f3 0 180deg,#ffd199 0 240deg,#17121a 0 300deg,#17121a 0);transition:transform 4.5s cubic-bezier(.15,.7,.1,1)}
 .s .spin .wheel span{position:absolute;inset:0;display:flex;justify-content:center;padding-top:9cqw;pointer-events:none}
 .s .spin .wheel b{width:28cqw;font-size:4cqw;line-height:1.2;height:max-content}
 .s .spin .pin{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:2;color:#dc2626;font-size:28px}
-.s .spin .hub{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:64px;height:64px;border-radius:50%;padding:0;background:#dc2626;color:#fff;font-weight:900;border:4px solid #fff}
+.s .spin .hub{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:64px;height:64px;border-radius:50%;padding:0;background:#dc2626;color:#fff;font-weight:900;border:4px solid #35263a}
 .s .spin .hub:disabled{opacity:.75;cursor:default}
-.s .spin .unlock{width:100%;padding:14px;font-weight:800;color:#2b070b;background:linear-gradient(90deg,#ff6f61,#ff7eb3)}
+.s .spin .unlock{width:100%;padding:14px;font-weight:800;color:#f6eef4;background:linear-gradient(90deg,#ff6f61,#ff7eb3)}
 .s .spin .won{font-size:28px;font-weight:900;color:#c2410c}
 .s header.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:56px max(16px,calc((100% - 1140px)/2));text-align:left}
 .s .hero .heroL p{justify-content:flex-start!important;margin-left:0!important}
@@ -173,16 +173,16 @@ const css = `
 .s .vis{position:relative;width:100%;max-width:440px;aspect-ratio:420/520;margin:0 auto}
 .s .vis>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,190,110,.6);stroke-width:1.5;stroke-dasharray:4 6}
 .s .phone{position:absolute;left:23%;top:6%;width:54%;height:88%;padding:8px;border-radius:38px;background:linear-gradient(145deg,#4b5563,#0b0f14 40%);transform:perspective(900px) rotateY(-14deg) rotateX(5deg);box-shadow:24px 34px 50px rgba(0,0,0,.45),inset 0 0 2px 1px rgba(255,255,255,.35)}
-.s .screen{height:100%;border-radius:30px;background:#f8fffb;color:#0f2f24;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:12px}
+.s .screen{height:100%;border-radius:30px;background:#17121a;color:#f6eef4;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:12px}
 .s .notch{align-self:center;flex:none;width:38%;height:16px;border-radius:99px;background:#0b0f14}
-.s .screen .bm,.s .hero .screen .bm{color:#047857;font-size:17px}
-.s .screen .bm i,.s .hero .screen .bm i{color:#b85f00}
-.s .screen .row{display:flex;gap:8px;align-items:center;background:#ecfdf5;border-radius:14px;padding:7px}
+.s .screen .bm,.s .hero .screen .bm{color:#6a5acd;font-size:17px}
+.s .screen .bm i,.s .hero .screen .bm i{color:#f6eef4}
+.s .screen .row{display:flex;gap:8px;align-items:center;background:#17121a;border-radius:14px;padding:7px}
 .s .screen i{font-style:normal}
-.s .av2{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #ff8a0d}
-.s .screen em{font-style:normal;font-weight:800;text-align:center;background:#ff8a0d;border-radius:99px;padding:8px;margin-top:auto}
+.s .av2{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #35263a}
+.s .screen em{font-style:normal;font-weight:800;text-align:center;background:#ffad99;border-radius:99px;padding:8px;margin-top:auto}
 .s .screen small{text-align:center;opacity:.6}
-.s .fc{position:absolute;display:grid;grid-template-columns:auto auto;gap:4px 8px;place-items:center;background:rgba(255,255,255,.94);color:#0f2f24;border-radius:18px;padding:10px;box-shadow:0 12px 26px rgba(0,0,0,.3);font-size:13px;animation:bob 4.5s ease-in-out infinite alternate}
+.s .fc{position:absolute;display:grid;grid-template-columns:auto auto;gap:4px 8px;place-items:center;background:rgba(255,255,255,.94);color:#f6eef4;border-radius:18px;padding:10px;box-shadow:0 12px 26px rgba(0,0,0,.3);font-size:13px;animation:bob 4.5s ease-in-out infinite alternate}
 .s .fc b{grid-column:1/-1;white-space:nowrap}
 @keyframes bob{to{translate:0 -12px}}
 @media(max-width:920px){.s header.hero{grid-template-columns:1fr;text-align:center}.s .hero .heroL p{justify-content:center!important;margin-left:auto!important}.s .hero .search{margin-left:auto}}
@@ -200,26 +200,26 @@ const css = `
 .s .price-sec s{opacity:.55}
 .s .price-sec ul{list-style:none;margin:0;padding:0;flex:1;font-size:14px}
 .s .price-sec li{margin:6px 0}
-.s .price-sec .btn{width:100%;background:var(--t);color:#231200;transition:background .2s,color .2s}
+.s .price-sec .btn{width:100%;background:var(--t);color:#f6eef4;transition:background .2s,color .2s}
 .s .price-sec .btn:hover{background:var(--e);color:#fff}
 .s .price-sec .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:800;border-radius:99px;padding:4px 12px}
 @media(max-width:960px){.s .price-sec .plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.s .price-sec .plans{grid-template-columns:1fr;gap:22px}}
 .s .tm-row{display:flex;align-items:center;gap:6px}
-.s .tm-row>button{flex:none;width:38px;height:38px;padding:0;border-radius:50%;background:#ecfdf5;color:#047857;font-size:24px}
+.s .tm-row>button{flex:none;width:38px;height:38px;padding:0;border-radius:50%;background:#17121a;color:#6a5acd;font-size:24px}
 .s .tm-window{flex:1;min-width:0;overflow:hidden}
 .s .tm-track{display:flex}
 .s .tm-cell{flex:0 0 auto;padding:8px;display:flex}
-.s .tm article{flex:1;background:#f0fdf8;border:1px solid #cdeadd;border-radius:22px;padding:22px;text-align:center;box-shadow:0 6px 16px rgba(4,120,87,.12)}
+.s .tm article{flex:1;background:#17121a;border:1px solid #35263a;border-radius:22px;padding:22px;text-align:center;box-shadow:0 6px 16px rgba(4,120,87,.12)}
 .s .tm article h3{margin:8px 0 0}
-.s .tm .face,.s .tm img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #fff;box-shadow:0 4px 12px rgba(4,120,87,.22);display:block;margin:0 auto}
-.s .tm .face{display:inline-grid;place-items:center;background:#f28500;color:#231200;font-size:28px;font-weight:800}
+.s .tm .face,.s .tm img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #35263a;box-shadow:0 4px 12px rgba(4,120,87,.22);display:block;margin:0 auto}
+.s .tm .face{display:inline-grid;place-items:center;background:#ffad99;color:#f6eef4;font-size:28px;font-weight:800}
 .s .tm .stars{color:#f5a623;font-size:20px}
-.s .tm .tag{font-size:11px;font-weight:800;color:#047857;margin-top:6px}
+.s .tm .tag{font-size:11px;font-weight:800;color:#6a5acd;margin-top:6px}
 .s .dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
-.s .dots button{width:10px;height:10px;padding:0;background:#bfe6d6}
-.s .dots button.live{width:26px;background:#f28500}
-.s .boom{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#fff;padding:80px 16px;background:linear-gradient(135deg,#047857,#043d2e)}
+.s .dots button{width:10px;height:10px;padding:0;background:#dcbfe6}
+.s .dots button.live{width:26px;background:#ffad99}
+.s .boom{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#fff;padding:80px 16px;background:linear-gradient(135deg,#6a5acd,#5e4ac2)}
 .s .boom::before,.s .boom::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.1)}
 .s .boom::before{width:320px;height:320px;top:-110px;left:-90px}
 .s .boom::after{width:420px;height:420px;bottom:-220px;right:-100px}
@@ -227,24 +227,70 @@ const css = `
 .s .boom h1{max-width:760px;margin:20px auto 14px}
 .s .boom p{max-width:560px;margin:0 auto 26px;font-size:18px}
 .s .boom .acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:14px}
-.s .boom .acts button{font-weight:800;padding:14px 26px;border:2px solid #fff;transition:transform .2s,box-shadow .2s}
+.s .boom .acts button{font-weight:800;padding:14px 26px;border:2px solid #35263a;transition:transform .2s,box-shadow .2s}
 .s .boom .acts button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.s .boom .one{background:var(--t);border-color:var(--t);color:#231200}
+.s .boom .one{background:var(--t);border-color:var(--t);color:#f6eef4}
 .s .boom .two{color:#fff}
 @media(max-width:560px){.s .boom{padding:52px 14px}.s .boom .acts button{width:100%}}
-.s .foot{background:#fff6ea;color:#1f3d33;padding-top:32px}
+.s .foot{background:#17121a;color:#614ec4;padding-top:32px}
 .s .foot .cols{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:24px}
-.s .foot .brand{font-size:28px;font-weight:800;color:#047857}
-.s .foot h4{color:#b85f00}
-.s .foot .fl{display:block;background:none;padding:5px 0;border-radius:0;text-align:left;color:#1f3d33;transition:color .2s,transform .2s}
-.s .foot .fl:hover{color:#b85f00;transform:translateX(3px)}
-.s .foot a{color:#1f3d33}
+.s .foot .brand{font-size:28px;font-weight:800;color:#6a5acd}
+.s .foot h4{color:#f6eef4}
+.s .foot .fl{display:block;background:none;padding:5px 0;border-radius:0;text-align:left;color:#614ec4;transition:color .2s,transform .2s}
+.s .foot .fl:hover{color:#f6eef4;transform:translateX(3px)}
+.s .foot a{color:#614ec4}
 .s .foot .soc{display:flex;gap:10px}
-.s .foot .soc a{width:42px;height:42px;display:grid;place-items:center;border:1px solid #f4c98f;border-radius:12px;transition:transform .2s,border-color .2s,color .2s}
-.s .foot .soc a:hover{transform:translateY(-3px);border-color:#b85f00;color:#b85f00}
+.s .foot .soc a{width:42px;height:42px;display:grid;place-items:center;border:1px solid #35263a;border-radius:12px;transition:transform .2s,border-color .2s,color .2s}
+.s .foot .soc a:hover{transform:translateY(-3px);border-color:#b85f00;color:#f6eef4}
 .s .foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #f4c98f;margin-top:24px;font-size:14px}
 .s .foot .bottom .fl{display:inline-block;margin-right:14px}
 @media(max-width:900px){.s .foot .cols{grid-template-columns:repeat(2,1fr)}.s .foot .cols>div:first-child{grid-column:1/-1}}
+
+.s{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.s h1,.s h2,.s h3,.s .logo{font-family:Sora,system-ui,sans-serif}
+.s .stage3d{height:380px;width:100%;min-width:0;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;cursor:grab;overflow:hidden}
+.s .ring3d{position:relative;width:140px;height:200px;transform-style:preserve-3d;--r:220px}
+.s .c3d{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:24px;color:#fff;background:linear-gradient(150deg,#ffad99,#d65a93)}
+.s .c3d:nth-child(even){background:linear-gradient(150deg,#7b6fd6,#d65a93)}
+.s .c3d span{font-size:32px}
+.s article.card{transition:transform .25s}
+.s article.card:hover{transform:perspective(700px) rotateX(7deg) translateY(-6px)}
+@media(max-width:600px){.s .stage3d{height:300px}.s .ring3d{width:100px;height:160px;--r:150px}.s .c3d{font-size:12px}}
+.s header.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 20% 20%,#17121a,transparent 60%),radial-gradient(circle at 85% 80%,#17121a,transparent 55%),#17121a}
+.s header.hero>.bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.s{position:relative;isolation:isolate;background:linear-gradient(160deg,#17121a,#17121a 50%,#17121a)}
+.s>.bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.s header.hero{background:transparent;color:#f6eef4}
+.s .btn{box-shadow:0 5px 0 #e08a78;transition:transform .15s,box-shadow .15s}
+.s .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #e08a78}
+.s .card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid #35263a;box-shadow:0 14px 30px rgba(106,90,205,.14)}
+.s .c3d{color:#f6eef4;background:linear-gradient(150deg,#17121a,#17121a);box-shadow:0 14px 30px rgba(106,90,205,.2)}
+.s .c3d:nth-child(even){background:linear-gradient(150deg,#17121a,#17121a)}
+.s section.reveal{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(50px);transform-origin:50% 0;transition:opacity .7s,transform .7s}
+.s section.reveal.seen{opacity:1;transform:none}
+.s .hero .bm{color:#6a5acd}.s .hero .bm i{color:#d65a93}.s .hero h1{text-shadow:none}
+.s{--e:#ff5c8a;--t:#ff4d6d;--i:#f6eef4;--l:#2a1824;color:#f6eef4;background:#000}
+.s .btn{background:linear-gradient(90deg,#ff4d6d,#ff8a5c);color:#fff;box-shadow:0 8px 24px rgba(255,77,109,.45)}
+.s .card{background:rgba(28,20,32,.82);border:1px solid #3d2a42;box-shadow:0 14px 34px rgba(255,77,109,.14)}
+.s header.hero{color:#f6eef4;background:radial-gradient(circle at 50% 0,rgba(255,77,109,.35),transparent 65%)}
+.s .hero .bm{color:#fff}.s .hero .bm i{color:#ff7a9a}
+.s input,.s select{background:#17121a;color:#f6eef4;border-color:#3d2a42}
+.s .stage3d{height:420px}
+.s .ring3d{width:170px;height:250px;--r:260px}
+.s .c3d,.s .c3d:nth-child(even){padding:0;overflow:hidden;justify-content:flex-end;background:#1c1420;color:#fff;border:2px solid #ff5c8a;box-shadow:0 0 30px rgba(255,77,109,.35)}
+.s .c3d .av2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.s .c3d span,.s .c3d b{position:relative;text-shadow:0 2px 8px #000}
+.s .c3d b{width:100%;padding:10px;background:linear-gradient(transparent,#000)}
+@media(max-width:600px){.s .stage3d{height:320px}.s .ring3d{width:120px;height:180px;--r:175px}}
+.s .logo,.s .logo .bm{color:#fff}.s .logo .bm i{color:#ff7a9a}
+.s #saathis,.s .boom{background:linear-gradient(160deg,#3a0f24,#14080f)}.s .fs a,.s .fs button,.s .fs .bm{color:#e9dbe5}.s .fs .bm i{color:#ff7a9a}
+.s .logo{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,77,109,.7))}.s .logo .bm,.s .logo .bm i{font-style:normal;background:linear-gradient(90deg,#ffd36e,#ff4d6d,#c77dff,#ffd36e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brand 4s linear infinite}@keyframes brand{to{background-position:200% 0}}@media(prefers-reduced-motion:reduce){.s .logo .bm,.s .logo .bm i{animation:none}}
+.s .wave .word{display:inline-block;white-space:nowrap}.s .wave .word>span{display:inline-block;animation:soft .8s ease-out both}@keyframes soft{from{opacity:0;transform:translateX(-40px)}}.s .logo{animation:none}.s .hero h1{opacity:1;animation:none;text-shadow:0 2px 14px #000}.s .hero p{color:#ffe3ec}@media(prefers-reduced-motion:reduce){.s .wave .word>span{animation:none}}
+.s .logo{font-size:32px;filter:none}.s .logo .wave{color:#fff}.s .logo .word>span:nth-child(n+5){color:#ff6b88}.s .hero h1,.s nav button{color:#fff}.s .hero p{color:#e9dfe6}
+.s{--t:#ff4d73;--e:#ff4d73;background:#000}.s header.hero{background:radial-gradient(ellipse 80% 45% at 50% 0,rgba(255,77,115,.18),transparent 70%)}.s header.hero::after{display:none}.s .btn{background:#ff4d73;color:#fff;box-shadow:0 8px 22px rgba(255,77,115,.35)}.s .hero .btn[style]{background:#fff!important;color:#000!important}.s .hero p{color:#c9c3c8}.s .logo .word>span:nth-child(n+5),.s .hero .bm i{color:#ff4d73}.s .hero svg[stroke]{stroke:#ff4d73}.s #saathis,.s .boom{background:#12090d}
+.s nav button{color:#ffc978;font-weight:700;font-size:15px;transition:transform .2s,background .2s,color .2s,box-shadow .2s}.s nav button:hover,.s nav button:focus-visible,.s nav button.on{background:#ff4d73;color:#fff;box-shadow:0 6px 18px rgba(255,77,115,.5);transform:translateY(-3px)}.s .logo .wave{color:#ffc978}.s .logo{display:inline-block;transition:transform .3s,filter .3s}.s .logo:hover{transform:scale(1.1) rotate(-2deg);filter:drop-shadow(0 0 14px rgba(255,77,115,.8))}.s .btn{transition:transform .2s,box-shadow .2s}.s .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px rgba(255,77,115,.6)}.s article.card{transition:transform .25s,border-color .25s,box-shadow .25s}.s article.card:hover{border-color:#ff4d73;box-shadow:0 18px 40px rgba(255,77,115,.4)}.s .c3d{transition:filter .25s,box-shadow .25s}.s .c3d:hover{filter:brightness(1.2);box-shadow:0 0 45px rgba(255,201,120,.8)}
+.s h2::after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin:10px auto 0;background:linear-gradient(90deg,#ffc978,#ff4d73)}.s .btn{position:relative;overflow:hidden}.s .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .5s}.s .btn:hover::after{left:130%}.s article.card{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#1c1117,#0d090c)}.s article.card .ico{display:inline-block;transition:transform .4s}.s article.card:hover .ico{transform:scale(1.25) rotate(-8deg)}.s .stage3d{background:radial-gradient(ellipse 55% 14% at 50% 90%,rgba(255,77,115,.45),transparent 70%)}.s .statepill:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(255,77,115,.4)}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.s article.card{animation:pop linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.s::before{content:"";position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:left;background:linear-gradient(90deg,#ffc978,#ff4d73);animation:bar linear;animation-timeline:scroll()}}}@keyframes pop{from{opacity:0;scale:.85;translate:0 40px}}@keyframes bar{from{scale:0 1}} @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.s main h2,.s section h2,.s section h1,.s section p{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}}@keyframes slidein{from{opacity:0;translate:-60px 0}}
+.s .foot a,.s .foot button{color:#e9dfe6}.s .bm,.s .foot .brand,.s .hiw h3{color:#ffc978}.s .bm i{color:#ff4d73}.s .hero .bm{color:#fff}.s .logo .bm{color:#ffc978}
 `;
 
 const cats = ["Travel", "Gym", "Movie", "Shopping", "Events", "Study", "Coffee"];
@@ -325,7 +371,7 @@ function IndiaMap({ active, onPick }) {
             <g key={n} transform={`translate(${x},${y})`}>
               <title>{n}</title>
               <circle className="pulse" r="6" style={{ animationDelay: `${i * 0.2}s` }} />
-              <circle r="4.5" fill="#ff8a0d" stroke="#fff" strokeWidth="1.5" />
+              <circle r="4.5" fill="#ffad99" stroke="#fff" strokeWidth="1.5" />
             </g>
           );
         })}
@@ -356,7 +402,7 @@ function HowItWorks() {
       <h2 className="title">Simple to start, <span>built for real connections</span></h2>
       <p className="sub"><Brand /> works for two kinds of people — those who have a plan and need a saathi, and those who love making new connections.</p>
       <div className="cols">
-        {[["need", "I need a Saathi", "#047857", "#fff"], ["be", "I want to be a Saathi", "#f28500", "#231200"]].map(([key, title, color, on]) => (
+        {[["need", "I need a Saathi", "#6a5acd", "#fff"], ["be", "I want to be a Saathi", "#ffad99", "#3a2030"]].map(([key, title, color, on]) => (
           <div key={key} style={{ "--c": color, "--on": on }}>
             <h3>{title}</h3>
             <ol>
@@ -386,11 +432,11 @@ const services = [
   ["✈️","Travel","A trusted companion for every journey.",499,"#e0f2fe"],
   ["🎮","Gaming","Level up with a skilled gaming partner.",249,"#f3e8ff"],
   ["💃","Dance","Move to the beat with a dance partner.",399,"#ffe4e6"],
-  ["🏋️","Fitness","Find motivation and a partner for your fitness goals.",299,"#dcfce7"],
+  ["🏋️","Fitness","Find motivation and a partner for your fitness goals.",299,"#f4dcfc"],
   ["🚗","Driving","Reliable driving assistance whenever you need it.",399,"#ffedd5"],
-  ["🗣️","Language","Practice and learn new languages together.",249,"#ccfbf1"],
+  ["🗣️","Language","Practice and learn new languages together.",249,"#efccfb"],
   ["📸","Photography","Capture memorable moments with a photography partner.",449,"#fef9c3"],
-  ["🗺️","City Explorer","Discover hidden gems and local places.",349,"#d1fae5"],
+  ["🗺️","City Explorer","Discover hidden gems and local places.",349,"#e6f7f1"],
   ["💼","Interview","Prepare for interviews with mock sessions and practice.",399,"#dbeafe"],
   ["☕","Cafe","Enjoy great conversations over coffee.",249,"#fef3c7"],
   ["🚘","Car Pooling","Share rides and travel together.",199,"#ecfccb"],
@@ -457,7 +503,7 @@ function WhySangMate() {
         {features.map(([title, d, text]) => (
           <article className="card" key={title}>
             <span className="ico" style={{ background: "var(--l)" }}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6a5acd" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
             </span>
             <h3>{title}</h3>
             <p>{text}</p>
@@ -510,9 +556,9 @@ function ForSaathis({ onStart }) {
 
 // [name, price, original, validity, features, button, icon colour, ribbon, border colour]
 const plans = [
-  ["Basic",299,499,"3 Months",["Browse Saathi discovery feed","View Saathi profiles","Post up to 5 plan requests/month","Standard position in discovery feed"],"Get Basic","#047857","",""],
+  ["Basic",299,499,"3 Months",["Browse Saathi discovery feed","View Saathi profiles","Post up to 5 plan requests/month","Standard position in discovery feed"],"Get Basic","#6a5acd","",""],
   ["Standard",399,999,"6 Months",["Everything in Basic","Post up to 10 plan requests/month","View social profile links","Priority placement in discovery","Standard membership badge"],"Get Standard","#2563eb","",""],
-  ["Premium",599,1599,"12 Months",["Everything in Standard","Post up to 15 plan requests/month","Higher priority placement","Premium badge on profile","Better discovery visibility"],"Go Premium","#f28500","MOST POPULAR","#f28500"],
+  ["Premium",599,1599,"12 Months",["Everything in Standard","Post up to 15 plan requests/month","Higher priority placement","Premium badge on profile","Better discovery visibility"],"Go Premium","#ffad99","MOST POPULAR","#ffad99"],
   ["Star Member",799,2999,"Lifetime Access",["Everything in Premium","Unlimited plan requests","Pinned to top of discovery","Star badge on profile","Featured in Top Saathis section"],"Become a Star","#7c3aed","BEST VALUE","#7c3aed"],
 ];
 
@@ -526,7 +572,7 @@ function Pricing({ loggedIn, onSignup }) {
       <div className="plans">
         {plans.map(([name, price, was, validity, list, label, colour, ribbon, border]) => (
           <article className="card" key={name} style={border ? { border: `2px solid ${border}` } : undefined}>
-            {ribbon && <span className="ribbon" style={{ background: border, color: name === "Premium" ? "#231200" : "#fff" }}>{ribbon}</span>}
+            {ribbon && <span className="ribbon" style={{ background: border, color: name === "Premium" ? "#3a2030" : "#fff" }}>{ribbon}</span>}
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={colour} strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" /></svg>
             <h3>{name}</h3>
             <div><strong className="amount">₹{price}</strong> <s>₹{was}</s></div>
@@ -603,7 +649,7 @@ function Testimonials() {
               return (
                 <div className="tm-cell" key={pos} style={{ flexBasis: `${100 / view}%` }}>
                   <article>
-                    {x.photo ? <img src={x.photo} alt={x.name} /> : <span className="face" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="#231200"><circle cx="12" cy="8" r="4.5" /><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" /></svg></span>}
+                    {x.photo ? <img src={x.photo} alt={x.name} /> : <span className="face" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="#3a2030"><circle cx="12" cy="8" r="4.5" /><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" /></svg></span>}
                     {x.sample && <div className="tag">SAMPLE</div>}
                     <h3>{x.name}</h3>
                     <small>{x.role}</small>
@@ -682,7 +728,7 @@ function Welcome({ onClose, onJoin }) {
   return (
     <div className="pop" role="dialog" aria-modal="true" aria-label="Welcome to SangMate">
       {Array.from({ length: 36 }, (_, i) => (
-        <span key={i} className="bit" aria-hidden="true" style={{ left: `${(i * 37) % 100}%`, background: ["#ff8a0d", "#34d399", "#60a5fa", "#f472b6", "#facc15"][i % 5], animationDelay: `-${(i % 9) * 0.7}s`, animationDuration: `${5 + (i % 4)}s` }} />
+        <span key={i} className="bit" aria-hidden="true" style={{ left: `${(i * 37) % 100}%`, background: ["#ffad99", "#ab34d3", "#60a5fa", "#f472b6", "#facc15"][i % 5], animationDelay: `-${(i % 9) * 0.7}s`, animationDuration: `${5 + (i % 4)}s` }} />
       ))}
       <div className="box">
         <button className="x" aria-label="Close" autoFocus onClick={onClose}>✕</button>
@@ -737,7 +783,7 @@ function Spin({ loggedIn, onClose, onLogin }) {
   return (
     <div className="pop spin" role="dialog" aria-modal="true" aria-label="Spin to win" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       {done && !saved && Array.from({ length: 36 }, (_, i) => (
-        <span key={i} className="bit" aria-hidden="true" style={{ left: `${(i * 37) % 100}%`, background: ["#ff8a0d", "#34d399", "#ff5c7a", "#facc15"][i % 4], animationDelay: `-${(i % 9) * 0.5}s`, animationDuration: `${3 + (i % 3)}s` }} />
+        <span key={i} className="bit" aria-hidden="true" style={{ left: `${(i * 37) % 100}%`, background: ["#ffad99", "#ab34d3", "#ff5c7a", "#facc15"][i % 4], animationDelay: `-${(i % 9) * 0.5}s`, animationDuration: `${3 + (i % 3)}s` }} />
       ))}
       <div className="box">
         <button type="button" className="x" aria-label="Close" onClick={onClose}>✕</button>
@@ -786,14 +832,14 @@ const photos = {
   N: sampleReviewPhotos[1],
   R: sampleReviewPhotos[5],
 };
-const looks = [["#c68642","#1f1410","#047857"],["#e0ac69","#3b2316","#ff8a0d"],["#a86b3c","#111111","#2563eb"],["#f1c27d","#2b1a12","#7c3aed"],["#b97a4a","#241712","#db2777"]];
+const looks = [["#c68642","#1f1410","#6a5acd"],["#e0ac69","#3b2316","#ffad99"],["#a86b3c","#111111","#2563eb"],["#f1c27d","#2b1a12","#7c3aed"],["#b97a4a","#241712","#db2777"]];
 
 function Face({ id, k }) {
   if (photos[id]) return <img className="av2" src={photos[id]} alt="" />;
   const [skin, hair, top] = looks[k % looks.length];
   return (
     <svg className="av2" viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" fill="#d1fae5" />
+      <rect width="40" height="40" fill="#e6f7f1" />
       {k % 2 === 1 && <path d="M8 34V17a12 12 0 0 1 24 0v17z" fill={hair} />}
       <path d="M6 40c1-10 7-12 14-12s13 2 14 12z" fill={top} />
       <circle cx="20" cy="18" r="9.5" fill={skin} />
@@ -804,33 +850,107 @@ function Face({ id, k }) {
 }
 
 function HeroVisual({ onPick }) {
+  const ring = useRef(null), drag = useRef({ a: 0, x: null, moved: 0 });
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let id;
+    const tick = () => {
+      const d = drag.current;
+      if (d.x === null && !still) d.a += 0.2;
+      if (ring.current) ring.current.style.transform = `rotateY(${d.a}deg)`;
+      id = requestAnimationFrame(tick);
+    };
+    const move = (e) => {
+      const d = drag.current;
+      if (d.x === null) return;
+      d.a += (e.clientX - d.x) * 0.4;
+      d.moved += Math.abs(e.clientX - d.x);
+      d.x = e.clientX;
+    };
+    const up = () => { drag.current.x = null; };
+    tick();
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, []);
   return (
-    <div className="vis">
-      <svg viewBox="0 0 420 520" preserveAspectRatio="none" aria-hidden="true">
-        {floats.map(([n, , , , , x, y]) => <path key={n} d={`M210 260 Q ${x} 260 ${x} ${y}`} />)}
-      </svg>
-      <div className="phone" aria-hidden="true">
-        <div className="screen">
-          <span className="notch" />
-          <Brand />
-          <strong>Aaj ka plan kya hai?</strong>
-          {buddies.slice(0, 3).map(([n, c, t], k) => (
-            <div className="row" key={n}><Face id={n} k={k + 2} /><span><b>{n}</b><br />{c} · {t}</span></div>
-          ))}
-          <em>Book a Saathi</em>
-          <small>Sample preview</small>
-        </div>
+    <div className="stage3d" onPointerDown={(e) => { drag.current.x = e.clientX; drag.current.moved = 0; }}>
+      <div className="ring3d" ref={ring}>
+        {floats.map(([n, icon, a], k) => (
+          <button key={n} className="c3d" style={{ transform: `rotateY(${(k * 360) / floats.length}deg) translateZ(var(--r))` }} onClick={() => { if (drag.current.moved < 8) onPick(n); }}>
+            <Face id={a} k={k} /><span aria-hidden="true">{icon}</span><b>{n} Saathi</b>
+          </button>
+        ))}
       </div>
-      {floats.map(([n, icon, a, x, y], k) => (
-        <button key={n} className="fc" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${k * 0.9}s` }} onClick={() => onPick(n)}>
-          <Face id={a} k={k} /><span aria-hidden="true">{icon}</span>
-          <b>{n} Saathi</b>
-        </button>
-      ))}
     </div>
   );
 }
 
+function Bg3D() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const c = ref.current, g = c.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tones = ["185,170,255", "255,180,160", "160,225,205", "255,190,220"];
+    const items = Array.from({ length: window.innerWidth < 600 ? 14 : 26 }, (_, i) => ({ x: ((i * 0.618) % 1), y: Math.random(), z: 0.3 + Math.random() * 0.7, t: tones[i % 4], cube: i % 2 === 0, a: Math.random() * 6 }));
+    const V = [];
+    for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) V.push([x, y, z]);
+    const faces = [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+    let id, mx = 0, t = 0;
+    const move = (e) => { mx = e.clientX / window.innerWidth - 0.5; };
+    const draw = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      g.clearRect(0, 0, w, h);
+      if (!still) t += 0.006;
+      items.forEach((o) => {
+        const r = 46 * o.z;
+        const x = o.x * w + mx * 80 * o.z;
+        const span = h + 200;
+        const y = ((((o.y * span - window.scrollY * o.z * 0.35 - t * 60 * o.z) % span) + span) % span) - 100;
+        g.save();
+        g.translate(x, y);
+        const flip = Math.cos(o.a + t * 2);
+        g.scale((Math.abs(flip) * 0.8 + 0.2) * r / 32, r / 32);
+        g.shadowColor = "#ff4d6d";
+        g.shadowBlur = 18;
+        g.fillStyle = `rgba(${o.cube ? "255,77,109" : "255,138,92"},${0.2 + o.z * 0.35})`;
+        g.beginPath();
+        g.moveTo(0, 24);
+        g.bezierCurveTo(-44, -4, -22, -36, 0, -14);
+        g.bezierCurveTo(22, -36, 44, -4, 0, 24);
+        g.fill();
+        g.restore();
+      });
+      if (!still) id = requestAnimationFrame(draw);
+    };
+    draw();
+    window.addEventListener("pointermove", move);
+    return () => { cancelAnimationFrame(id); window.removeEventListener("pointermove", move); };
+  }, []);
+  return <canvas ref={ref} className="bg3d" aria-hidden="true" />;
+}
+
+const Wave = ({ text }) => (
+  <span className="wave" role="text" aria-label={text}>
+    {text.split(" ").map((word, w) => (
+      <span key={w} aria-hidden="true">
+        {w > 0 && " "}
+        <span className="word">
+          {Array.from(word).map((ch, i) => (
+            <span key={i} style={{ animationDelay: `${(w * 4 + i) * 0.07}s` }}>{ch}</span>
+          ))}
+        </span>
+      </span>
+    ))}
+  </span>
+);
 export default function App() {
   const [page, setPage] = useState("Home");
   const [cat, setCat] = useState("");
@@ -947,11 +1067,12 @@ export default function App() {
   return (
     <div className="s">
       <style>{css}</style>
+      <Bg3D />
       <nav className="w">
-        <span className="logo"><Brand /></span>
+        <span className="logo"><Wave text="SangMate" /></span>
         <div>
           {pages.map((p) => (
-            <button key={p} className={page === p ? "on" : ""} onClick={() => go(p)}>{p}</button>
+            <button key={p} className={page === p ? "on" : ""} onClick={() => go(p)}><Wave text={p} /></button>
           ))}
         </div>
       </nav>
@@ -964,16 +1085,16 @@ export default function App() {
             e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
           }}>
             <div className="heroL">
-            <h1>Har plan ke liye ek saathi</h1>
+            <h1><Wave text="Har plan ke liye ek saathi" /></h1>
             <p style={{ fontSize: 20, fontWeight: 700, display: "flex", flexWrap: "wrap", gap: "8px 24px", justifyContent: "center" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f28500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4" /><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6" /></svg>Meet your match for any plan.</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f28500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg>Book with ease.</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f28500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21C5 16 3 13 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-2 7-9 12z" /></svg>Enjoy the moment.</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffad99" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4" /><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6" /></svg><Wave text="Meet your match for any plan." /></span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffad99" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg><Wave text="Book with ease." /></span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffad99" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21C5 16 3 13 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-2 7-9 12z" /></svg><Wave text="Enjoy the moment." /></span>
             </p>
             <p style={{ maxWidth: 680, margin: "16px auto" }}><Brand /> helps you find friendly company for the things you love, whether it’s a quick coffee, a live show, a workout or a weekend trip. Have some free time? Become a Saathi and earn while you meet new people.</p>
             <p style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button className="btn" onClick={() => go("Find Buddy")}>Book a Saathi</button>
-              <button className="btn" style={{ background: "#fff" }} onClick={() => { setRole("Become a Saathi"); go("Sign up"); }}>Become a Saathi</button>
+              <button className="btn" style={{ background: "#fff", color: "#000" }} onClick={() => { setRole("Become a Saathi"); go("Sign up"); }}>Become a Saathi</button>
             </p>
             <div className="search">
               {filters}
