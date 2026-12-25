@@ -278,6 +278,14 @@ const css = `
 .s header.hero .search .btn{background:#e62e4d!important;color:#fff!important}.s .hero svg{color:#fff;stroke:#fff}
 .s .stage3d>.sm-phone{left:0!important;top:0!important}
 .s{isolation:isolate;position:relative;background:linear-gradient(160deg,#fff,#ffe9ee 50%,#fff)}.s section:not(.boom):not(#saathis){background:transparent!important}.s>.lovebg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:800px}.s>.lovebg i{position:absolute;bottom:-80px;font-style:normal;line-height:1;color:#ff5a7a;opacity:.3;text-shadow:2px 2px 0 #d91f45,4px 4px 0 #b3143a,8px 14px 18px rgba(179,20,58,.35);animation:love linear infinite}@keyframes love{to{transform:translate3d(40px,-120vh,120px) rotateY(720deg)}}.s section h2{text-shadow:1px 1px 0 #ffb3c1,2px 2px 0 #ff8fa5,6px 8px 14px rgba(217,31,69,.2)}.s .hero h1{text-shadow:1px 1px 0 #c21c40,2px 2px 0 #b3193a,3px 3px 0 #a31635,8px 12px 18px rgba(0,0,0,.25);animation:float3d 5s ease-in-out infinite}@keyframes float3d{0%,100%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(14deg) translateY(-6px)}}@supports (animation-timeline:view()){.s section h2,.s section h2+p{animation:glide linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}@keyframes glide{from{opacity:0;translate:-60px 0}}@media(prefers-reduced-motion:reduce){.s>.lovebg{display:none}.s .hero h1,.s section h2,.s section h2+p{animation:none}}
+.s .logo,.s .logo .bm{color:#35102a;white-space:nowrap}.s .logo .bm i{color:#e62e4d}.s .logo::before{content:"";display:inline-block;width:1.35em;height:1.35em;margin-right:8px;vertical-align:-.3em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%276%206%2052%2052%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%2764%27%20y2%3D%2764%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20stop-color%3D%27%23ff7a59%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23e62e4d%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a3127a%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill%3D%27url%28%23g%29%27%3E%3Cpath%20d%3D%27M30%2030C10%2030%208%208%2014%208s18%204%2016%2022z%27/%3E%3Cpath%20d%3D%27M34%2030c0-20%2022-22%2022-16s-4%2018-22%2016z%27%20opacity%3D%27.8%27/%3E%3Cpath%20d%3D%27M34%2034c20%200%2022%2022%2016%2022s-18-4-16-22z%27/%3E%3Cpath%20d%3D%27M30%2034c0%2020-22%2022-22%2016s4-18%2022-16z%27%20opacity%3D%27.8%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}@media(max-width:600px){.s{font-size:14px}.s .logo{font-size:24px}.s nav.w{padding:8px 6px}.s nav button{font-size:12px;padding:5px 7px}.s header.hero{padding:28px 12px 80px}.s .hero h1{font-size:28px}.s .hero h2,.s .hero h3{font-size:15px;margin:6px 0}.s .hero p{font-size:13px;line-height:1.55}.s section h2{font-size:23px}.s h3{font-size:16px}.s p,.s li,.s .sub{font-size:13px}.s .btn{font-size:13px;padding:9px 16px}.s .grid{grid-template-columns:1fr 1fr;gap:10px}.s .grid .card{padding:12px;border-radius:18px;min-width:0}.s .grid .card h3{font-size:14px}.s .grid .card p{font-size:12px}.s .grid .card .btn{font-size:12px;padding:7px 10px}.s section{padding-left:12px;padding-right:12px}.s .stage3d{min-height:400px}.s .sm-phone{width:200px}.s .price{font-size:28px}}@media(max-width:340px){.s .grid{grid-template-columns:1fr}}
+@media(max-width:600px){.s .hero h1+p{font-size:15px!important;flex-direction:column;align-items:center;gap:6px!important}.s .hero h1+p svg{width:17px;height:17px}.s .grid .card span:not(.ico),.s .grid .card .badge{font-size:11px!important}}
+.s,.s *{box-sizing:border-box}.s h1,.s h2,.s .logo{font-family:Poppins,system-ui,sans-serif;font-weight:800}.s header.hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;color:#3d3a45;background:linear-gradient(180deg,#ffe8ec,#fff8f9);padding:28px 16px 40px}.s header.hero>*{min-width:0;max-width:100%}.s header.hero::after{display:none}.s header.hero p,.s header.hero p span{color:#3d3a45}.s header.hero .bm{color:#35102a}.s header.hero .bm i{color:#e62e4d}.s header.hero h1{color:#3d3a45;text-shadow:none;animation:none}.s header.hero svg{color:#e62e4d;stroke:#e62e4d}.s header.hero .btn{background:#e62e4d!important;color:#fff!important}.s header.hero .btn+.btn{background:#fff!important;color:#d91f45!important;border:2px solid #f3a0ae}.s .orbit{order:-1;position:relative;width:min(100%,360px)!important;height:400px;perspective:900px}.s .orbit .ring{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px;border-radius:50%;border:2px dashed #f3a0ae;background:#ffd9df66;animation:turn 30s linear infinite}.s .orbit .mini{position:absolute;left:50%;top:50%;width:136px;height:270px;margin:-135px -68px;border:6px solid #23141a;border-radius:28px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;font-size:12px;box-shadow:0 20px 40px rgba(217,31,69,.3);animation:tiltm 6s ease-in-out infinite}.s .mini em{font-style:normal;color:#e62e4d}.s .mini .pulse{font-size:44px;color:#e62e4d;animation:beat 1.2s infinite}.s .act{position:absolute;width:88px;padding:8px 4px;border:0;border-radius:16px;background:#fff;color:#3d3a45;font:700 11px/1.3 Poppins,sans-serif;box-shadow:0 10px 22px rgba(217,31,69,.18);animation:bob 4s ease-in-out infinite;cursor:pointer}.s .act span{display:block;font-size:28px}.s .a0{left:0;top:4%}.s .a1{right:0;top:4%;animation-delay:-1s}.s .a2{left:0;top:39%;animation-delay:-2s}.s .a3{right:0;top:39%;animation-delay:-3s}.s .a4{left:0;top:74%;animation-delay:-1.500s}.s .a5{right:0;top:74%;animation-delay:-2.500s}.s .face{position:absolute;width:48px;height:48px;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.2);animation:bob 5s ease-in-out infinite}.s .f0{left:24%;top:11%}.s .f1{right:24%;top:11%}.s .f2{left:24%;bottom:10%}.s .f3{right:24%;bottom:10%}@keyframes turn{to{rotate:360deg}}@keyframes bob{50%{translate:0 -8px}}@keyframes tiltm{50%{transform:rotateY(16deg)}}.s .burger{display:none;background:none;border:0;font-size:28px;color:#35102a;cursor:pointer}@media(max-width:700px){.s nav.w{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:10px 14px}.s nav .burger{display:block}.s nav>div.menu{display:none}.s nav>div.menu.open{display:flex;flex-direction:column;position:absolute;top:100%;right:10px;width:210px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 16px 40px rgba(61,20,40,.25)}.s nav>div.menu button{text-align:left;font-size:15px;padding:11px 14px}.s header.hero h1{font-size:30px}}@media(prefers-reduced-motion:reduce){.s .orbit *{animation:none}}
+.s header.hero .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #ffd0d8;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 20px rgba(217,31,69,.12)}.s .pill i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:beat 1.4s infinite}.s header.hero h1.hl{font-size:clamp(34px,10vw,68px);line-height:1.15;letter-spacing:-.02em;text-align:center;margin:0;color:#35102a}.s .hl em{position:relative;display:inline-block;font:400 1.3em/1.4 Pacifico,cursive;letter-spacing:0;background:linear-gradient(90deg,#e62e4d,#ff7a59,#d6338a,#e62e4d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 6px 8px;animation:shine 6s linear infinite}.s .hl em::after{content:"";position:absolute;left:4%;right:4%;bottom:2px;height:14px;border-bottom:5px solid #ff9aad;border-radius:50%;transform:rotate(-2deg)}.s .hl em span{position:absolute;right:-18px;top:0;font-size:.45em;color:#e62e4d;animation:beat 1.2s infinite}.s header.hero h1.hl+p>span{background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 20px rgba(217,31,69,.1)}@media(max-width:600px){.s header.hero h1.hl+p{align-items:stretch!important;width:100%;max-width:310px;margin-inline:auto!important;justify-self:center}}@keyframes shine{to{background-position:300% 0}}@media(prefers-reduced-motion:reduce){.s .hl em,.s .hl em span,.s .pill i{animation:none}}
+.s .ticker{overflow:hidden;background:linear-gradient(90deg,#e62e4d,#d6338a);color:#fff;padding:14px 0;transform:rotate(-2deg) scale(1.03);box-shadow:0 12px 28px rgba(217,31,69,.3);margin:6px 0 18px}.s .ticker>div{display:flex;width:max-content;animation:tick 30s linear infinite}.s .ticker span{margin:0 18px;font-weight:700;white-space:nowrap}@keyframes tick{to{transform:translateX(-50%)}}.s .grid .card{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#ffb199,#e62e4d55,#d6338a) border-box;border:2px solid transparent}.s .grid .card .ico{transition:transform .4s}.s .grid .card:hover .ico{transform:scale(1.2) rotate(-10deg)}@media(prefers-reduced-motion:reduce){.s .ticker>div{animation:none}}
+.s .plans{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:22px 4px 26px;scrollbar-width:none;position:relative}.s .plans::-webkit-scrollbar{display:none}.s .plans>.card{flex:0 0 min(78%,270px);scroll-snap-align:center;animation:none}
+.s section h2{text-shadow:none;color:#35102a;letter-spacing:-.02em}.s section h2::after{content:"";display:block;width:70px;height:5px;border-radius:9px;margin:10px auto 0;background:linear-gradient(90deg,#ff7a59,#e62e4d,#a3127a)}.s .badge{background:linear-gradient(90deg,#ff7a59,#e62e4d,#a3127a)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(230,46,77,.3)}.s .btn{border-radius:99px;background:linear-gradient(90deg,#f0445a,#d91f6a)!important;color:#fff!important;box-shadow:0 8px 20px rgba(217,31,69,.32)!important}.s header.hero .btn+.btn{background:#fff!important;color:#d91f45!important}.s .ticker ~ main .card,.s .plans>.card{box-shadow:0 14px 34px rgba(163,18,90,.12);border-radius:26px}
+.s .ex{text-align:center}.s .ex input{width:100%;max-width:420px;padding:13px 18px;border-radius:99px;border:2px solid #f3a0ae;font:inherit;margin:8px 0}.s .exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0;align-items:start}.s .ex article{position:relative;padding:16px 10px;border-radius:24px;animation:none}.s .ex img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid #e62e4d}.s .ex .save{position:absolute;top:8px;right:10px;border:0;background:none;font-size:26px;color:#e62e4d;cursor:pointer}.s .tags{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.s .tags span{background:#ffe9ee;border-radius:99px;padding:2px 9px;font-size:11px}.s .more button{margin:4px;border:1px solid #f3a0ae;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}.s .safe{max-width:460px;margin:20px auto;padding:22px;border-radius:24px;display:grid;gap:10px;justify-items:center}.s .safe a{text-decoration:none}.s .sos{color:#b00020;font-weight:800;border:2px solid #b00020;border-radius:99px;padding:10px 20px}
 `;
 
 const cats = ["Travel", "Gym", "Movie", "Shopping", "Events", "Study", "Coffee"];
@@ -551,18 +559,33 @@ const plans = [
 
 function Pricing({ loggedIn, onSignup }) {
   const [note, setNote] = useState("");
+  const row = useRef(null);
+  const hold = useRef(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      const el = row.current;
+      if (!el || Date.now() < hold.current || el.children.length < 2) return;
+      const step = el.children[1].offsetLeft - el.children[0].offsetLeft;
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 5;
+      el.scrollTo({ left: end ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    }, 2800);
+    return () => clearInterval(id);
+  }, []);
+  const pause = () => { hold.current = Date.now() + 8000; };
   return (
     <section className="cat price-sec" id="pricing">
       <span className="badge">PRICING</span>
       <h2 className="title">Simple, transparent plans for everyone</h2>
       <p className="sub">No hidden fees. Pick the plan that fits your pace.</p>
-      <div className="plans">
+      <div className="plans" ref={row} onPointerDown={pause} onPointerMove={pause} onTouchMove={pause} onWheel={pause}>
         {plans.map(([name, price, was, validity, list, label, colour, ribbon, border]) => (
           <article className="card" key={name} style={border ? { border: `2px solid ${border}` } : undefined}>
             {ribbon && <span className="ribbon" style={{ background: border, color: name === "Premium" ? "#3d0005" : "#fff" }}>{ribbon}</span>}
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={colour} strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" /></svg>
             <h3>{name}</h3>
             <div><strong className="amount">₹{price}</strong> <s>₹{was}</s></div>
+            {parseInt(validity, 10) > 0 && <small>≈ ₹{Math.round(Number(String(price).replace(/,/g, "")) / parseInt(validity, 10))} per month</small>}
             <span className="price">Save ₹{was - price} ({Math.round((1 - price / was) * 100)}% off)</span>
             <span>{validity}</span>
             <ul>{list.map((f) => <li key={f}>✓ {f}</li>)}</ul>
@@ -837,19 +860,20 @@ function Face({ id, k }) {
 }
 
 function HeroVisual({ onPick }) {
+  const acts = [["Movie", "🎬"], ["Gym", "🏋️"], ["Shopping", "🛍️"], ["Cafe", "☕"], ["Travel", "✈️"], ["Dance", "💃"]];
   return (
-    <div className="stage3d">
-      <div className="sm-phone">
-        <div className="beat" aria-hidden="true">♥</div>
-        <div className="match">It’s a plan!</div>
-        <img src={sampleReviewPhotos[3]} alt="Sample profile" />
-        <img src={sampleReviewPhotos[2]} alt="Sample profile" />
-        <p>Movie, aaj shaam (sample)</p>
-        <button className="btn" onClick={() => onPick("Movie")}>Saathi dhoondo</button>
+    <div className="orbit">
+      <div className="ring" />
+      <div className="mini">
+        <b>Sang<em>Mate</em></b>
+        <span className="pulse">♥</span>
+        <strong>Har plan ke liye ek saathi</strong>
+        <button className="btn" onClick={() => onPick("Movie")}>Find</button>
       </div>
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-        <span key={i} className="heart" aria-hidden="true" style={{ left: `${i * 10 + 2}%`, fontSize: 18 + (i % 3) * 14, animationDelay: `-${i * 1.1}s`, animationDuration: `${7 + (i % 4) * 2}s` }}>♥</span>
+      {acts.map(([n, icon], i) => (
+        <button key={n} className={`act a${i}`} onClick={() => onPick(n)}><span>{icon}</span>{n}<br />Saathi</button>
       ))}
+      {[0, 1, 2, 3].map((i) => <img key={i} className={`face f${i}`} src={sampleReviewPhotos[i]} alt="Sample profile" />)}
     </div>
   );
 }
@@ -876,6 +900,7 @@ export default function App() {
   const [welcome, setWelcome] = useState(true);
   const [wheel, setWheel] = useState(false);
   const [badge, setBadge] = useState(true);
+  const [menu, setMenu] = useState(false);
   const [role, setRole] = useState("Book a Saathi");
   const [pickedState, setPickedState] = useState("");
   const go = (p) => {
@@ -983,7 +1008,8 @@ export default function App() {
       <LoveBg />
       <nav className="w">
         <span className="logo"><Brand /></span>
-        <div>
+        <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "✕" : "☰"}</button>
+        <div className={menu ? "menu open" : "menu"} onClick={() => setMenu(false)}>
           {pages.map((p) => (
             <button key={p} className={page === p ? "on" : ""} onClick={() => go(p)}>{p}</button>
           ))}
@@ -998,7 +1024,8 @@ export default function App() {
             e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
           }}>
             <div className="heroL">
-            <h1>Har plan ke liye ek saathi</h1>
+            <div className="pill"><i />Har plan, apni company</div>
+            <h1 className="hl">Har plan ke liye<br /><em>ek saathi<span aria-hidden="true">♥</span></em></h1>
             <p style={{ fontSize: 20, fontWeight: 700, display: "flex", flexWrap: "wrap", gap: "8px 24px", justifyContent: "center" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f20014" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4" /><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6" /></svg>Meet your match for any plan.</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f20014" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg>Book with ease.</span>
@@ -1016,6 +1043,11 @@ export default function App() {
             </div>
             <HeroVisual onPick={(c) => { setCat(c); setCity(""); go("Find Buddy"); }} />
           </header>
+          <div className="ticker" aria-hidden="true">
+            <div>
+              {[0, 1].map((k) => ["☕ Coffee", "🎬 Movie", "✈️ Travel", "🏋️ Gym", "💃 Dance", "🛍️ Shopping", "🎮 Gaming", "📸 Photography"].map((t) => <span key={k + t}>{t} Saathi</span>))}
+            </div>
+          </div>
           <main className="w">
             <section style={{ textAlign: "center", marginBottom: 32 }}>
               <h2 style={{ fontSize: "clamp(34px, 6vw, 60px)", fontWeight: 900, lineHeight: 1.1, margin: "32px 0 12px" }}>Your next saathi is already here</h2>
